@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Yogesh Giri — personal developer portfolio.">
+
+    <meta name="theme-color" content="#08110f">
+
+    <title>Yogesh Giri — Developer Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script>
+        (function () {
+            try {
+                const savedTheme =
+                    localStorage.getItem("portfolio-theme");
+
+                const savedFont =
+                    localStorage.getItem("portfolio-font");
+
+                document.documentElement.dataset.theme =
+                    savedTheme === "dark" ? "dark" : "light";
+
+                document.documentElement.dataset.font =
+                    savedFont || "Inter";
+
+            } catch (error) {
+                document.documentElement.dataset.theme = "light";
+                document.documentElement.dataset.font = "Inter";
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- PAGE LOADER -->
+    <div class="page-loader" id="pageLoader">
+
+        <div class="loader-mark">
+            <span class="loader-ring"></span>
+            <span class="loader-initials">YG</span>
+        </div>
+
+        <p>INITIALIZING PORTFOLIO</p>
+
+    </div>
+
+    <!-- SCROLL PROGRESS -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- CURSOR -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- BACKGROUND -->
+    <div class="site-background">
+
+        <div class="background-grid"></div>
+
+        <div class="background-orb orb-one"></div>
+        <div class="background-orb orb-two"></div>
+        <div class="background-orb orb-three"></div>
+
+        <canvas id="particleCanvas"></canvas>
+
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+
+        <div class="nav-container">
+
+            <a href="#home" class="brand">
+                Yogesh Giri's Portfolio
+            </a>
+
+            <nav class="navigation" id="navigation">
+
+                <a class="nav-link active" href="#home">
+                    Home
+                </a>
+
+                <a class="nav-link" href="#about">
+                    About
+                </a>
+
+                <a class="nav-link" href="#skills">
+                    Skills
+                </a>
+
+                <a class="nav-link" href="#projects">
+                    Projects
+                </a>
+
+                <a class="nav-link" href="#education">
+                    Education
+                </a>
+
+                <a class="nav-link" href="#achievements">
+                    Achievements
+                </a>
+
+                <a class="nav-link" href="#contact">
+                    Contact
+                </a>
+
+                <a
+                    class="nav-github"
+                    href="https://github.com/YogeshGiri23"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    GitHub ↗
+
+                </a>
+
+            </nav>
+
+            <!-- THEME / SETTINGS -->
+            <div class="nav-tools">
+
+                <button
+                    class="theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Switch theme">
+
+                    <span class="theme-icon">☀</span>
+                    <span class="theme-toggle-label">Dark</span>
+
+                </button>
+
+                <button
+                    class="settings-toggle"
+                    id="settingsToggle"
+                    type="button"
+                    aria-label="Open settings">
+
+                    ⚙
+
+                </button>
+
+            </div>
+
+            <!-- MOBILE MENU -->
+            <button
+                class="mobile-menu"
+                id="mobileMenu"
+                type="button"
+                aria-label="Open navigation">
+
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- SETTINGS -->
+    <aside class="settings-panel" id="settingsPanel">
+
+        <div class="settings-panel-header">
+
+            <div>
+
+                <span class="section-label">
+                    CUSTOMIZE
+                </span>
+
+                <h2>
+                    Portfolio Settings
+                </h2>
+
+            </div>
+
+            <button
+                class="settings-close"
+                id="settingsClose"
+                type="button">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <div class="settings-group">
+
+            <span class="settings-group-label">
+                THEME
+            </span>
+
+            <div class="theme-options">
+
+                <button
+                    class="theme-option"
+                    data-theme-choice="light"
+                    type="button">
+
+                    ☀ Light
+
+                </button>
+
+                <button
+                    class="theme-option"
+                    data-theme-choice="dark"
+                    type="button">
+
+                    ☾ Dark
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="settings-group">
+
+            <span class="settings-group-label">
+                FONT
+            </span>
+
+            <div class="font-options">
+
+                <button
+                    class="font-option"
+                    data-font="Inter"
+                    type="button">
+
+                    Inter
+
+                </button>
+
+                <button
+                    class="font-option"
+                    data-font="Poppins"
+                    type="button">
+
+                    Poppins
+
+                </button>
+
+                <button
+                    class="font-option"
+                    data-font="Roboto"
+                    type="button">
+
+                    Roboto
+
+                </button>
+
+                <button
+                    class="font-option"
+                    data-font="Montserrat"
+                    type="button">
+
+                    Montserrat
+
+                </button>
+
+                <button
+                    class="font-option"
+                    data-font="Space Grotesk"
+                    type="button">
+
+                    Space Grotesk
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <p class="settings-note">
+            Your theme and font preferences are saved automatically.
+        </p>
+
+    </aside>
+
+    <div
+        class="settings-backdrop"
+        id="settingsBackdrop"
+        hidden>
+    </div>
+
+    <!-- MAIN -->
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+
+            <div class="hero-container">
+
+                <div class="hero-copy reveal">
+
+                    <div class="eyebrow">
+
+                        <span class="status-dot"></span>
+
+                        AVAILABLE FOR LEARNING & COLLABORATION
+
+                    </div>
+
+                    <p class="hero-kicker">
+                        HELLO, I'M
+                    </p>
+
+                    <h1 class="hero-name">
+                        Yogesh Giri<span>.</span>
+                    </h1>
+
+                    <div class="hero-role">
+
+                        <span id="typingText">
+                            B.Tech Computer Science Student
+                        </span>
+
+                        <span class="typing-cursor"></span>
+
+                    </div>
+
+                    <p class="hero-description">
+
+                        A Computer Science student passionate about
+                        technology, software development, artificial
+                        intelligence, data and continuous learning.
+
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a
+                            href="#projects"
+                            class="button button-primary">
+
+                            Explore Projects ↓
+
+                        </a>
+
+                        <a
+                            href="#contact"
+                            class="button button-secondary">
+
+                            Contact Me ↗
+
+                        </a>
+
+                    </div>
+
+                    <div class="hero-links">
+
+                        <a
+                            href="https://github.com/YogeshGiri23"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            GitHub ↗
+
+                        </a>
+
+                        <span>•</span>
+
+                        <a
+                            href="https://www.linkedin.com/in/yogesh-giri-706222380"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            LinkedIn ↗
+
+                        </a>
+
+                        <span>•</span>
+
+                        <a href="tel:9057598512">
+
+                            9057598512 ↗
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- CODE WINDOW -->
+                <div class="hero-visual reveal reveal-delay">
+
+                    <div class="code-window">
+
+                        <div class="window-bar">
+
+                            <div class="window-dots">
+
+                                <i></i>
+                                <i></i>
+                                <i></i>
+
+                            </div>
+
+                            <span>
+                                yogesh_profile.js
+                            </span>
+
+                            <span class="window-status">
+
+                                <b></b>
+                                LIVE
+
+                            </span>
+
+                        </div>
+
+                        <div class="code-body">
+
+                            <div>
+
+                                <span class="code-purple">
+                                    const
+                                </span>
+
+                                <span class="code-blue">
+                                    developer
+                                </span>
+
+                                = {
+
+                            </div>
+
+                            <div class="indent">
+
+                                <span class="code-key">
+                                    name
+                                </span>:
+
+                                <span class="code-string">
+                                    "Yogesh Giri"
+                                </span>,
+
+                            </div>
+
+                            <div class="indent">
+
+                                <span class="code-key">
+                                    degree
+                                </span>:
+
+                                <span class="code-string">
+                                    "B.Tech Computer Science"
+                                </span>,
+
+                            </div>
+
+                            <div class="indent">
+
+                                <span class="code-key">
+                                    focus
+                                </span>:
+
+                                <span class="code-string">
+                                    "AI / Software / Data"
+                                </span>,
+
+                            </div>
+
+                            <div class="indent">
+
+                                <span class="code-key">
+                                    physics
+                                </span>:
+
+                                <span class="code-string">
+                                    "100 / 100"
+                                </span>,
+
+                            </div>
+
+                            <div class="indent">
+
+                                <span class="code-key">
+                                    skills
+                                </span>: [
+
+                            </div>
+
+                            <div class="indent-double">
+
+                                <span class="code-string">
+                                    "Python"
+                                </span>,
+
+                                <span class="code-string">
+                                    "Java"
+                                </span>,
+
+                            </div>
+
+                            <div class="indent-double">
+
+                                <span class="code-string">
+                                    "Web Development"
+                                </span>
+
+                            </div>
+
+                            <div class="indent">
+                                ]
+                            </div>
+
+                            <div>
+                                };
+                            </div>
+
+                            <div
+                                class="terminal-line"
+                                id="terminalText">
+
+                                system.ready()
+
+                            </div>
+
+                            <div class="terminal-cursor">
+                                _
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <a
+                href="#about"
+                class="scroll-cue">
+
+                <span>
+                    SCROLL TO EXPLORE
+                </span>
+
+                <i></i>
+
+            </a>
+
+        </section>
+
+        <!-- MARQUEE -->
+        <div class="marquee">
+
+            <div class="marquee-track">
+
+                <span>COMPUTER SCIENCE</span>
+                <b>✦</b>
+
+                <span>SOFTWARE DEVELOPMENT</span>
+                <b>✦</b>
+
+                <span>ARTIFICIAL INTELLIGENCE</span>
+                <b>✦</b>
+
+                <span>DATA</span>
+                <b>✦</b>
+
+                <span>PROBLEM SOLVING</span>
+                <b>✦</b>
+
+                <span>COMPUTER SCIENCE</span>
+                <b>✦</b>
+
+                <span>SOFTWARE DEVELOPMENT</span>
+                <b>✦</b>
+
+            </div>
+
+        </div>
+
+        <!-- ABOUT -->
+        <section class="section" id="about">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="section-number">
+                        01
+                    </span>
+
+                    <div>
+
+                        <p class="section-label">
+                            ABOUT ME
+                        </p>
+
+                        <h2>
+                            Curious by nature.
+                            <br>
+                            <em>Builder by choice.</em>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="about-grid">
+
+                    <div class="about-copy reveal">
+
+                        <p class="lead">
+
+                            I'm
+
+                            <strong>
+                                Yogesh Giri
+                            </strong>
+
+                            , a Computer Science student
+                            interested in technology,
+                            software development and
+                            emerging technologies.
+
+                        </p>
+
+                        <p>
+
+                            I enjoy building practical projects,
+                            learning programming and improving
+                            my problem-solving skills through
+                            hands-on experience.
+
+                        </p>
+
+                        <p>
+
+                            My interests include software
+                            development, artificial intelligence,
+                            data analytics, APIs and exploring
+                            new technologies.
+
+                        </p>
+
+                    </div>
+
+                    <div class="about-panel reveal reveal-delay">
+
+                        <div class="panel-row">
+
+                            <span>
+                                CURRENTLY
+                            </span>
+
+                            <strong>
+                                LEARN • BUILD • IMPROVE
+                            </strong>
+
+                        </div>
+
+                        <div class="panel-row">
+
+                            <span>
+                                FOCUS
+                            </span>
+
+                            <strong>
+                                Programming + Problem Solving
+                            </strong>
+
+                            <small>
+                                Building a strong technical foundation.
+                            </small>
+
+                        </div>
+
+                        <div class="panel-row">
+
+                            <span>
+                                INTERESTED IN
+                            </span>
+
+                            <div class="tag-list">
+
+                                <span>
+                                    Software
+                                </span>
+
+                                <span>
+                                    AI / ML
+                                </span>
+
+                                <span>
+                                    Data
+                                </span>
+
+                                <span>
+                                    APIs
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="panel-row">
+
+                            <span>
+                                MINDSET
+                            </span>
+
+                            <strong>
+                                Learn. Build. Evolve.
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SKILLS -->
+        <section
+            class="section section-alt"
+            id="skills">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="section-number">
+                        02
+                    </span>
+
+                    <div>
+
+                        <p class="section-label">
+                            TECH STACK
+                        </p>
+
+                        <h2>
+
+                            Tools I use to
+                            <br>
+
+                            <em>
+                                turn ideas into code.
+                            </em>
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="skills-grid">
+
+                    <article class="skill-card reveal">
+
+                        <div class="card-index">
+                            01
+                        </div>
+
+                        <div class="skill-icon">
+                            { }
+                        </div>
+
+                        <p class="card-label">
+                            CODE
+                        </p>
+
+                        <h3>
+                            Programming Languages
+                        </h3>
+
+                        <p>
+                            Languages used to strengthen
+                            programming fundamentals and
+                            problem solving.
+                        </p>
+
+                        <div class="skill-tags">
+
+                            <span>C</span>
+                            <span>Python</span>
+                            <span>Java</span>
+
+                        </div>
+
+                    </article>
+
+                    <article
+                        class="skill-card reveal reveal-delay">
+
+                        <div class="card-index">
+                            02
+                        </div>
+
+                        <div class="skill-icon">
+                            &lt;/&gt;
+                        </div>
+
+                        <p class="card-label">
+                            WEB
+                        </p>
+
+                        <h3>
+                            Web Development
+                        </h3>
+
+                        <p>
+                            Creating responsive and interactive
+                            web experiences.
+                        </p>
+
+                        <div class="skill-tags">
+
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+
+                        </div>
+
+                    </article>
+
+                    <article class="skill-card reveal">
+
+                        <div class="card-index">
+                            03
+                        </div>
+
+                        <div class="skill-icon">
+                            DB
+                        </div>
+
+                        <p class="card-label">
+                            DATA
+                        </p>
+
+                        <h3>
+                            Database & Data
+                        </h3>
+
+                        <p>
+                            Exploring databases and
+                            data-oriented technologies.
+                        </p>
+
+                        <div class="skill-tags">
+
+                            <span>SQL</span>
+                            <span>DBMS</span>
+                            <span>Data Analysis</span>
+
+                        </div>
+
+                    </article>
+
+                    <article
+                        class="skill-card reveal reveal-delay">
+
+                        <div class="card-index">
+                            04
+                        </div>
+
+                        <div class="skill-icon">
+                            AI
+                        </div>
+
+                        <p class="card-label">
+                            AI
+                        </p>
+
+                        <h3>
+                            AI & Machine Learning
+                        </h3>
+
+                        <p>
+                            Exploring intelligent systems
+                            and practical AI applications.
+                        </p>
+
+                        <div class="skill-tags">
+
+                            <span>AI</span>
+                            <span>Machine Learning</span>
+
+                        </div>
+
+                    </article>
+
+                    <article class="skill-card reveal">
+
+                        <div class="card-index">
+                            05
+                        </div>
+
+                        <div class="skill-icon">
+                            ⌘
+                        </div>
+
+                        <p class="card-label">
+                            TOOLS
+                        </p>
+
+                        <h3>
+                            Tools & Platforms
+                        </h3>
+
+                        <p>
+                            Development and collaboration tools.
+                        </p>
+
+                        <div class="skill-tags">
+
+                            <span>Git</span>
+                            <span>GitHub</span>
+
+                        </div>
+
+                    </article>
+
+                    <article
+                        class="skill-card learning-card reveal reveal-delay">
+
+                        <div class="card-index">
+                            06
+                        </div>
+
+                        <div class="skill-icon">
+                            →
+                        </div>
+
+                        <p class="card-label">
+                            NEXT
+                        </p>
+
+                        <h3>
+                            Currently Learning
+                        </h3>
+
+                        <p>
+                            Areas I'm actively improving.
+                        </p>
+
+                        <div class="learning-list">
+
+                            <span>DSA</span>
+                            <span>Algorithms</span>
+                            <span>AI / ML</span>
+                            <span>APIs</span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECTS -->
+        <section
+            class="section"
+            id="projects">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="section-number">
+                        03
+                    </span>
+
+                    <div>
+
+                        <p class="section-label">
+                            PROJECTS
+                        </p>
+
+                        <h2>
+
+                            Building through
+                            <br>
+
+                            <em>
+                                practical experience.
+                            </em>
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="filter-bar reveal">
+
+                    <button
+                        class="filter-btn active"
+                        data-filter="all">
+
+                        ALL
+
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="web">
+
+                        WEB
+
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="ai">
+
+                        AI / ML
+
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="data">
+
+                        DATA / API
+
+                    </button>
+
+                </div>
+
+                <div class="projects-grid">
+
+                    <!-- PROJECT 01 -->
+                    <article
+                        class="project-card featured reveal"
+                        data-category="web">
+
+                        <div class="project-top">
+
+                            <span>
+                                01 / WEB
+                            </span>
+
+                            <span class="project-symbol">
+                                ?
+                            </span>
+
+                        </div>
+
+                        <h3>
+                            QuizGenerator
+                        </h3>
+
+                        <p>
+                            A web-based quiz generator for creating
+                            and playing engaging quizzes online.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                Quiz creation
+                            </li>
+
+                            <li>
+                                Interactive questions
+                            </li>
+
+                            <li>
+                                Responsive interface
+                            </li>
+
+                            <li>
+                                Deployed web application
+                            </li>
+
+                        </ul>
+
+                        <div class="project-bottom">
+
+                            <div class="skill-tags">
+
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+
+                            </div>
+
+                            <a
+                                class="project-link"
+                                href="https://quiz-yuwy-gene.vercel.app/"
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                View project ↗
+                            </a>
+
+                            <span class="project-type">
+                                WEB PROJECT
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                    <!-- PROJECT 02 -->
+                    <article
+                        class="project-card reveal"
+                        data-category="web">
+
+                        <div class="project-top">
+
+                            <span>
+                                02 / WEB
+                            </span>
+
+                            <span class="project-symbol">
+                                &lt;/&gt;
+                            </span>
+
+                        </div>
+
+                        <h3>
+                            Portfolio Generator
+                        </h3>
+
+                        <p>
+                            A web-based portfolio generator
+                            designed to help users create
+                            professional personal websites.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                Responsive interface
+                            </li>
+
+                            <li>
+                                Customizable sections
+                            </li>
+
+                            <li>
+                                User-friendly workflow
+                            </li>
+
+                            <li>
+                                Portfolio generation
+                            </li>
+
+                        </ul>
+
+                        <div class="project-bottom">
+
+                            <div class="skill-tags">
+
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+
+                            </div>
+
+                            <span class="project-type">
+                                WEB PROJECT
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                    <!-- PROJECT 03 -->
+                    <article
+                        class="project-card reveal"
+                        data-category="web">
+
+                        <div class="project-top">
+
+                            <span>
+                                03 / WEB
+                            </span>
+
+                            <span class="project-symbol">
+                                ⌨
+                            </span>
+
+                        </div>
+
+                        <h3>
+                            Typing Speed Tester
+                        </h3>
+
+                        <p>
+                            A focused typing practice tool that measures
+                            speed and accuracy in real time.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                Words-per-minute tracking
+                            </li>
+
+                            <li>
+                                Accuracy measurement
+                            </li>
+
+                            <li>
+                                Real-time feedback
+                            </li>
+
+                            <li>
+                                Responsive typing experience
+                            </li>
+
+                        </ul>
+
+                        <div class="project-bottom">
+
+                            <div class="skill-tags">
+
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+
+                            </div>
+
+                            <a
+                                class="project-link"
+                                href="https://yogeshgiri23.github.io/typing_speed_tester/"
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                View project ↗
+                            </a>
+
+                            <span class="project-type">
+                                WEB PROJECT
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                    <!-- PROJECT 04 -->
+                    <article
+                        class="project-card reveal"
+                        data-category="data">
+
+                        <div class="project-top">
+
+                            <span>
+                                04 / DATA
+                            </span>
+
+                            <span class="project-symbol">
+                                ▥
+                            </span>
+
+                        </div>
+
+                        <h3>
+                            Sales Dashboard
+                        </h3>
+
+                        <p>
+                            A data visualization dashboard
+                            designed to analyze sales performance,
+                            trends and business metrics.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                Interactive dashboard
+                            </li>
+
+                            <li>
+                                Sales performance analysis
+                            </li>
+
+                            <li>
+                                Data visualization
+                            </li>
+
+                            <li>
+                                Business insights
+                            </li>
+
+                        </ul>
+
+                        <div class="project-bottom">
+
+                            <div class="skill-tags">
+
+                                <span>Power BI</span>
+                                <span>Data Analysis</span>
+                                <span>Visualization</span>
+
+                            </div>
+
+                            <span class="project-type">
+                                DATA PROJECT
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                    <!-- PROJECT 05 -->
+                    <article
+                        class="project-card reveal"
+                        data-category="data">
+
+                        <div class="project-top">
+
+                            <span>
+                                05 / API
+                            </span>
+
+                            <span class="project-symbol">
+                                API
+                            </span>
+
+                        </div>
+
+                        <h3>
+                            Build API Using AI
+                        </h3>
+
+                        <p>
+                            A project focused on creating an API
+                            with the help of AI-assisted development
+                            and modern software engineering practices.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                API development
+                            </li>
+
+                            <li>
+                                AI-assisted coding
+                            </li>
+
+                            <li>
+                                Backend integration
+                            </li>
+
+                            <li>
+                                Practical API workflow
+                            </li>
+
+                        </ul>
+
+                        <div class="project-bottom">
+
+                            <div class="skill-tags">
+
+                                <span>API</span>
+                                <span>AI</span>
+                                <span>JavaScript</span>
+
+                            </div>
+
+                            <span class="project-type">
+                                API PROJECT
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EDUCATION -->
+        <section
+            class="section section-alt"
+            id="education">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="section-number">
+                        04
+                    </span>
+
+                    <div>
+
+                        <p class="section-label">
+                            EDUCATION
+                        </p>
+
+                        <h2>
+                            Academic foundation.
+                            <br>
+                            <em>Continuous growth.</em>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="education-grid">
+
+                    <article class="education-card reveal">
+
+                        <span class="education-number">
+                            01
+                        </span>
+
+                        <p class="card-label">
+                            CURRENT
+                        </p>
+
+                        <h3>
+                            B.Tech Computer Science
+                        </h3>
+
+                        <p>
+                            Building a strong foundation in
+                            programming, software development,
+                            data and artificial intelligence.
+                        </p>
+
+                    </article>
+
+                    <article
+                        class="education-card reveal reveal-delay">
+
+                        <span class="education-number">
+                            02
+                        </span>
+
+                        <p class="card-label">
+                            CLASS 12
+                        </p>
+
+                        <h3>
+                            96%
+                        </h3>
+
+                        <p>
+                            Class 12th Board Examination
+                        </p>
+
+                    </article>
+
+                    <article class="education-card reveal">
+
+                        <span class="education-number">
+                            03
+                        </span>
+
+                        <p class="card-label">
+                            CLASS 10
+                        </p>
+
+                        <h3>
+                            90.33%
+                        </h3>
+
+                        <p>
+                            Class 10th Board Examination
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+        <section
+            class="section"
+            id="achievements">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="section-number">
+                        05
+                    </span>
+
+                    <div>
+
+                        <p class="section-label">
+                            ACHIEVEMENTS
+                        </p>
+
+                        <h2>
+                            Milestones worth
+                            <br>
+                            <em>remembering.</em>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="achievement-grid">
+
+                    <article class="achievement-card reveal">
+
+                        <div class="achievement-icon">
+                            ⚡
+                        </div>
+
+                        <p class="card-label">
+                            PHYSICS
+                        </p>
+
+                        <h3>
+                            100 / 100
+                        </h3>
+
+                        <p>
+                            Scored a perfect 100/100 in Physics
+                            in the Class 12th Board Exams.
+                        </p>
+
+                    </article>
+
+                    <article
+                        class="achievement-card reveal reveal-delay">
+
+                        <div class="achievement-icon">
+                            ☁
+                        </div>
+
+                        <p class="card-label">
+                            CERTIFICATION
+                        </p>
+
+                        <h3>
+                            AZ-900
+                        </h3>
+
+                        <p>
+                            Microsoft Azure Fundamentals
+                            certification/exam.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT -->
+        <section
+            class="section section-alt"
+            id="contact">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="section-number">
+                        06
+                    </span>
+
+                    <div>
+
+                        <p class="section-label">
+                            CONTACT
+                        </p>
+
+                        <h2>
+                            Let's build something
+                            <br>
+                            <em>interesting.</em>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="contact-grid">
+
+                    <div class="contact-copy reveal">
+
+                        <p class="lead">
+                            Have an idea, project or opportunity?
+                            Feel free to reach out.
+                        </p>
+
+                        <p>
+                            I'm always interested in learning,
+                            collaborating and building useful
+                            technology.
+                        </p>
+
+                        <div class="contact-list">
+
+                            <a
+                                href="tel:9057598512"
+                                class="contact-item">
+
+                                <span class="contact-icon">
+                                    ☎
+                                </span>
+
+                                <span>
+
+                                    <small>
+                                        MOBILE
+                                    </small>
+
+                                    <strong>
+                                        9057598512
+                                    </strong>
+
+                                </span>
+
+                                <b>↗</b>
+
+                            </a>
+
+                            <a
+                                href="https://www.linkedin.com/in/yogesh-giri-706222380"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="contact-item">
+
+                                <span class="contact-icon">
+                                    in
+                                </span>
+
+                                <span>
+
+                                    <small>
+                                        LINKEDIN
+                                    </small>
+
+                                    <strong>
+                                        Connect with me
+                                    </strong>
+
+                                </span>
+
+                                <b>↗</b>
+
+                            </a>
+
+                            <a
+                                href="https://github.com/YogeshGiri23"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="contact-item">
+
+                                <span class="contact-icon">
+                                    GH
+                                </span>
+
+                                <span>
+
+                                    <small>
+                                        GITHUB
+                                    </small>
+
+                                    <strong>
+                                        Explore my code
+                                    </strong>
+
+                                </span>
+
+                                <b>↗</b>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CONTACT FORM -->
+                    <div
+                        class="contact-form-wrap reveal reveal-delay">
+
+                        <div class="form-header">
+
+                            <span>
+                                SEND A MESSAGE
+                            </span>
+
+                            <small>
+                                DIRECT CHANNEL
+                            </small>
+
+                        </div>
+
+                        <form
+                            id="contactForm"
+                            action="https://formspree.io/f/xppagygp"
+                            method="POST"
+                            novalidate>
+
+                            <div class="form-row">
+
+                                <label>
+
+                                    <span>
+                                        YOUR NAME
+                                    </span>
+
+                                    <input
+                                        id="visitorName"
+                                        name="name"
+                                        type="text"
+                                        placeholder="Enter your name"
+                                        minlength="2"
+                                        maxlength="80"
+                                        required>
+
+                                </label>
+
+                                <label>
+
+                                    <span>
+                                        YOUR EMAIL
+                                    </span>
+
+                                    <input
+                                        id="visitorEmail"
+                                        name="email"
+                                        type="email"
+                                        placeholder="you@example.com"
+                                        maxlength="120"
+                                        required>
+
+                                </label>
+
+                            </div>
+
+                            <label>
+
+                                <span>
+                                    SUBJECT
+                                </span>
+
+                                <input
+                                    id="visitorSubject"
+                                    name="subject"
+                                    type="text"
+                                    placeholder="What would you like to discuss?"
+                                    minlength="2"
+                                    maxlength="120"
+                                    required>
+
+                            </label>
+
+                            <label>
+
+                                <span>
+                                    MESSAGE
+                                </span>
+
+                                <textarea
+                                    id="visitorMessage"
+                                    name="message"
+                                    rows="6"
+                                    placeholder="Write your message here..."
+                                    minlength="10"
+                                    maxlength="2000"
+                                    required></textarea>
+
+                            </label>
+
+                            <input
+                                type="hidden"
+                                name="_subject"
+                                value="New portfolio contact message — Yogesh Giri">
+
+                            <button
+                                class="button button-primary form-submit"
+                                id="submitButton"
+                                type="submit">
+
+                                <span class="submit-label">
+                                    Send Message
+                                </span>
+
+                                <span>
+                                    →
+                                </span>
+
+                            </button>
+
+                            <p
+                                class="form-status"
+                                id="formStatus"
+                                role="status">
+                            </p>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-inner">
+
+            <div class="footer-brand">
+
+                Yogesh Giri's Portfolio
+
+                <small>
+                    Designed & built by Yogesh Giri
+                </small>
+
+            </div>
+
+            <div class="footer-meta">
+
+                <span>
+
+                    CODE
+
+                    <a
+                        href="https://github.com/YogeshGiri23"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        GitHub
+
+                    </a>
+
+                </span>
+
+                <span>
+
+                    NETWORK
+
+                    <a
+                        href="https://www.linkedin.com/in/yogesh-giri-706222380"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        LinkedIn
+
+                    </a>
+
+                </span>
+
+                <span>
+                    MOBILE 9057598512
+                </span>
+
+                <span>
+                    LOCATION • INDIA
+                </span>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <span>
+
+                    © <span id="year"></span>
+                    Yogesh Giri
+
+                </span>
+
+                <a href="#home">
+                    ↑
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button
+        class="back-to-top"
+        id="backToTop"
+        type="button">
+
+        ↑
+
+    </button>
+
+    <!-- LIVE STATUS TOAST -->
+    <div
+        class="interaction-toast"
+        id="interactionToast"
+        role="status"
+        aria-live="polite">
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
